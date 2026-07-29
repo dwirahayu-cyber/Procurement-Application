@@ -1,0 +1,6 @@
+{
+  "name": "Audit Internal Pengadaan SMM - H2 2025",
+  "description": "Dashboard Hasil Audit Internal Pengadaan Semester II 2025 Sinarmas Mining: Monitoring 22 Parameter, Temuan KBLI/RK3L, dan Action Plan CAPA.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
