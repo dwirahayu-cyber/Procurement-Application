@@ -18,7 +18,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 font-sans antialiased selection:bg-amber-500 selection:text-slate-950">
+    <div className="min-h-screen bg-slate-50 text-slate-900 font-sans antialiased selection:bg-blue-600 selection:text-white">
       {/* Top Header Navigation */}
       <Header
         activeTab={activeTab}
@@ -50,13 +50,13 @@ export default function App() {
       </main>
 
       {/* Corporate Footer */}
-      <footer className="border-t border-slate-900 bg-slate-950 py-6 text-center text-xs text-slate-500 mt-12">
+      <footer className="border-t border-slate-900 bg-slate-900 py-6 text-center text-xs text-slate-400 mt-16">
         <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <p>© 2025-2026 Sinarmas Mining - Governance &amp; Compliance Procurement Operations.</p>
-          <div className="flex items-center space-x-4">
+          <p>© 2025-2026 Sinarmas Mining — Governance &amp; Compliance Procurement Operations.</p>
+          <div className="flex items-center space-x-4 font-mono">
             <span>Semester II 2025 Audit</span>
             <span>•</span>
-            <span>Document Ref: SMM/AUD/PROC/2025/H2</span>
+            <span>Ref: SMM/AUD/PROC/2025/H2</span>
           </div>
         </div>
       </footer>

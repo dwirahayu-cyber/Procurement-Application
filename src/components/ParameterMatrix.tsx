@@ -39,33 +39,33 @@ export const ParameterMatrix: React.FC<ParameterMatrixProps> = ({ onSelectLegali
   return (
     <div className="space-y-6">
       {/* Header Bar */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-slate-900/80 border border-slate-800 p-5 rounded-xl">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white border border-slate-900 p-5 shadow-sm">
         <div>
-          <h2 className="text-lg font-bold text-white flex items-center gap-2">
+          <h2 className="text-base font-black uppercase tracking-wider text-slate-900 flex items-center gap-2">
             Matriks Audit 22 Parameter Pengadaan SMM
-            <span className="text-xs font-mono font-normal bg-slate-800 text-slate-300 px-2.5 py-0.5 rounded-full border border-slate-700">
+            <span className="text-xs font-mono font-normal bg-slate-900 text-white px-2.5 py-0.5 border border-slate-900">
               Semester II 2025
             </span>
           </h2>
-          <p className="text-xs text-slate-400 mt-1">
+          <p className="text-xs text-slate-600 mt-1">
             Evaluasi lengkap 22 bidang kendali internal mencakup proses sourcing, legalitas vendor, tata kelola kontrak, dan kepatuhan QHSE.
           </p>
         </div>
 
         {/* Quick Stats Pills */}
-        <div className="flex flex-wrap items-center gap-2 text-xs">
+        <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
           <button
             onClick={() => setSelectedStatus('ALL')}
-            className={`px-3 py-1.5 rounded-lg border font-medium transition ${
-              selectedStatus === 'ALL' ? 'bg-amber-500 text-slate-950 border-amber-400 font-semibold' : 'bg-slate-800 text-slate-300 border-slate-700 hover:bg-slate-700'
+            className={`px-3 py-1.5 border font-bold transition ${
+              selectedStatus === 'ALL' ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-800 border-slate-300 hover:bg-slate-100'
             }`}
           >
             Semua (22)
           </button>
           <button
             onClick={() => setSelectedStatus('WEAK')}
-            className={`px-3 py-1.5 rounded-lg border font-medium transition flex items-center space-x-1 ${
-              selectedStatus === 'WEAK' ? 'bg-rose-500 text-white border-rose-400 font-semibold' : 'bg-slate-800 text-rose-300 border-rose-900/50 hover:bg-slate-700'
+            className={`px-3 py-1.5 border font-bold transition flex items-center space-x-1 ${
+              selectedStatus === 'WEAK' ? 'bg-rose-600 text-white border-rose-600' : 'bg-white text-rose-700 border-rose-300 hover:bg-rose-50'
             }`}
           >
             <ShieldAlert className="w-3.5 h-3.5" />
@@ -73,16 +73,16 @@ export const ParameterMatrix: React.FC<ParameterMatrixProps> = ({ onSelectLegali
           </button>
           <button
             onClick={() => setSelectedStatus('SATISFACTORY')}
-            className={`px-3 py-1.5 rounded-lg border font-medium transition ${
-              selectedStatus === 'SATISFACTORY' ? 'bg-sky-500 text-white border-sky-400 font-semibold' : 'bg-slate-800 text-sky-300 border-slate-700 hover:bg-slate-700'
+            className={`px-3 py-1.5 border font-bold transition ${
+              selectedStatus === 'SATISFACTORY' ? 'bg-sky-600 text-white border-sky-600' : 'bg-white text-sky-700 border-sky-300 hover:bg-sky-50'
             }`}
           >
             Satisfactory (5)
           </button>
           <button
             onClick={() => setSelectedStatus('GOOD')}
-            className={`px-3 py-1.5 rounded-lg border font-medium transition ${
-              selectedStatus === 'GOOD' ? 'bg-emerald-500 text-slate-950 border-emerald-400 font-semibold' : 'bg-slate-800 text-emerald-300 border-slate-700 hover:bg-slate-700'
+            className={`px-3 py-1.5 border font-bold transition ${
+              selectedStatus === 'GOOD' ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-emerald-700 border-emerald-300 hover:bg-emerald-50'
             }`}
           >
             Good (16)
@@ -94,18 +94,18 @@ export const ParameterMatrix: React.FC<ParameterMatrixProps> = ({ onSelectLegali
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {/* Search Input */}
         <div className="relative md:col-span-2">
-          <Search className="w-4 h-4 absolute left-3.5 top-3 text-slate-400" />
+          <Search className="w-4 h-4 absolute left-3.5 top-3 text-slate-500" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Cari nama parameter, kode item, atau deskripsi temuan..."
-            className="w-full bg-slate-900 border border-slate-800 rounded-lg pl-10 pr-4 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 transition"
+            className="w-full bg-white border border-slate-900 pl-10 pr-4 py-2 text-xs text-slate-900 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-600 transition"
           />
           {searchQuery && (
             <button
               onClick={() => setSearchQuery('')}
-              className="absolute right-3 top-2.5 text-slate-400 hover:text-white"
+              className="absolute right-3 top-2.5 text-slate-500 hover:text-slate-900"
             >
               <X className="w-4 h-4" />
             </button>
@@ -117,7 +117,7 @@ export const ParameterMatrix: React.FC<ParameterMatrixProps> = ({ onSelectLegali
           <select
             value={selectedSubDomain}
             onChange={(e) => setSelectedSubDomain(e.target.value)}
-            className="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-amber-500 appearance-none cursor-pointer"
+            className="w-full bg-white border border-slate-900 px-3 py-2 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 appearance-none cursor-pointer font-medium"
           >
             <option value="ALL">Semua Sub-Domain Governance ({subDomainOptions.length})</option>
             {subDomainOptions.map((domain) => (
@@ -126,17 +126,17 @@ export const ParameterMatrix: React.FC<ParameterMatrixProps> = ({ onSelectLegali
               </option>
             ))}
           </select>
-          <Filter className="w-3.5 h-3.5 absolute right-3 top-3 text-slate-400 pointer-events-none" />
+          <Filter className="w-3.5 h-3.5 absolute right-3 top-3 text-slate-500 pointer-events-none" />
         </div>
       </div>
 
       {/* Parameters Table */}
-      <div className="bg-slate-900/80 border border-slate-800 rounded-xl overflow-hidden shadow-sm">
+      <div className="bg-white border-2 border-slate-900 shadow-sm overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-slate-950 text-slate-400 font-semibold border-b border-slate-800 uppercase tracking-wider text-[11px]">
+            <thead className="bg-slate-900 text-white font-mono font-black border-b border-slate-900 uppercase tracking-widest text-[11px]">
               <tr>
-                <th className="py-3.5 px-4 w-24">Kode Item</th>
+                <th className="py-3.5 px-4 w-28">Kode Item</th>
                 <th className="py-3.5 px-4">Nama Parameter Audit</th>
                 <th className="py-3.5 px-4">Sub-Domain Governance</th>
                 <th className="py-3.5 px-4 text-center">Hasil Kategori Audit</th>
@@ -144,7 +144,7 @@ export const ParameterMatrix: React.FC<ParameterMatrixProps> = ({ onSelectLegali
                 <th className="py-3.5 px-4 text-right">Aksi</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/60 text-slate-300">
+            <tbody className="divide-y divide-slate-200 text-slate-800">
               {filteredParameters.length === 0 ? (
                 <tr>
                   <td colSpan={6} className="text-center py-12 text-slate-500 text-xs">
@@ -157,14 +157,14 @@ export const ParameterMatrix: React.FC<ParameterMatrixProps> = ({ onSelectLegali
                   return (
                     <tr
                       key={param.id}
-                      className={`hover:bg-slate-800/50 transition ${
-                        isWeak ? 'bg-rose-950/20 hover:bg-rose-950/30' : ''
+                      className={`hover:bg-slate-100 transition ${
+                        isWeak ? 'bg-rose-50 hover:bg-rose-100' : ''
                       }`}
                     >
                       {/* Code */}
-                      <td className="py-3.5 px-4 font-mono font-bold text-slate-200">
-                        <span className={`px-2 py-0.5 rounded border text-[11px] ${
-                          isWeak ? 'bg-rose-500/20 text-rose-300 border-rose-500/40' : 'bg-slate-800 text-slate-300 border-slate-700'
+                      <td className="py-3.5 px-4 font-mono font-extrabold text-slate-900">
+                        <span className={`px-2 py-0.5 border text-[11px] ${
+                          isWeak ? 'bg-rose-600 text-white border-rose-700' : 'bg-slate-100 text-slate-900 border-slate-300'
                         }`}>
                           {param.itemCode}
                         </span>
@@ -172,20 +172,20 @@ export const ParameterMatrix: React.FC<ParameterMatrixProps> = ({ onSelectLegali
 
                       {/* Name */}
                       <td className="py-3.5 px-4">
-                        <div className="font-semibold text-slate-100 flex items-center space-x-2">
+                        <div className="font-bold text-slate-900 flex items-center space-x-2">
                           <span>{param.name}</span>
                           {isWeak && (
-                            <span className="bg-rose-500 text-slate-950 text-[10px] font-extrabold px-1.5 py-0.2 rounded uppercase animate-pulse">
+                            <span className="bg-rose-600 text-white text-[10px] font-black px-1.5 py-0.2 uppercase tracking-wider animate-pulse">
                               Temuan Utama
                             </span>
                           )}
                         </div>
-                        <p className="text-[11px] text-slate-400 line-clamp-1 mt-0.5">{param.description}</p>
+                        <p className="text-[11px] text-slate-600 line-clamp-1 mt-0.5">{param.description}</p>
                       </td>
 
                       {/* SubDomain */}
-                      <td className="py-3.5 px-4 text-slate-300">
-                        <span className="text-[11px] bg-slate-800/80 px-2 py-1 rounded text-slate-300 border border-slate-700/60">
+                      <td className="py-3.5 px-4 text-slate-700 font-medium">
+                        <span className="text-[11px] bg-slate-100 px-2 py-1 text-slate-800 border border-slate-300">
                           {param.subDomain}
                         </span>
                       </td>
@@ -193,17 +193,17 @@ export const ParameterMatrix: React.FC<ParameterMatrixProps> = ({ onSelectLegali
                       {/* Category Status */}
                       <td className="py-3.5 px-4 text-center">
                         <span
-                          className={`inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider border ${
+                          className={`inline-flex items-center px-2.5 py-1 text-[10px] font-mono font-black uppercase tracking-wider border ${
                             param.status === 'WEAK'
-                              ? 'bg-rose-500/20 text-rose-300 border-rose-500/40'
+                              ? 'bg-rose-100 text-rose-800 border-rose-600'
                               : param.status === 'GOOD'
-                              ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
-                              : 'bg-sky-500/20 text-sky-300 border-sky-500/40'
+                              ? 'bg-emerald-100 text-emerald-800 border-emerald-600'
+                              : 'bg-sky-100 text-sky-800 border-sky-600'
                           }`}
                         >
                           {param.status === 'WEAK' && <ShieldAlert className="w-3 h-3 mr-1" />}
-                          {param.status === 'GOOD' && <Check className="w-3 h-3 mr-1 text-emerald-400" />}
-                          {param.status === 'SATISFACTORY' && <CheckCircle2 className="w-3 h-3 mr-1 text-sky-400" />}
+                          {param.status === 'GOOD' && <Check className="w-3 h-3 mr-1 text-emerald-700" />}
+                          {param.status === 'SATISFACTORY' && <CheckCircle2 className="w-3 h-3 mr-1 text-sky-700" />}
                           {param.status}
                         </span>
                       </td>
@@ -211,12 +211,12 @@ export const ParameterMatrix: React.FC<ParameterMatrixProps> = ({ onSelectLegali
                       {/* Follow up status */}
                       <td className="py-3.5 px-4 text-center font-mono text-[11px]">
                         <span
-                          className={`px-2 py-0.5 rounded font-semibold ${
+                          className={`px-2 py-0.5 font-bold ${
                             param.followUpStatus === 'CLOSED'
-                              ? 'text-emerald-400 bg-emerald-950/40 border border-emerald-800/50'
+                              ? 'text-emerald-800 bg-emerald-100 border border-emerald-400'
                               : param.followUpStatus === 'OPEN'
-                              ? 'text-rose-400 bg-rose-950/50 border border-rose-800/60 font-bold animate-pulse'
-                              : 'text-amber-400 bg-amber-950/40 border border-amber-800/50'
+                              ? 'text-rose-800 bg-rose-200 border border-rose-600 font-black animate-pulse'
+                              : 'text-amber-800 bg-amber-100 border border-amber-400'
                           }`}
                         >
                           {param.followUpStatus}
@@ -228,7 +228,7 @@ export const ParameterMatrix: React.FC<ParameterMatrixProps> = ({ onSelectLegali
                         {param.status === 'WEAK' ? (
                           <button
                             onClick={onSelectLegalityDeepDive}
-                            className="inline-flex items-center space-x-1 px-3 py-1 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-[11px] rounded transition shadow-sm"
+                            className="inline-flex items-center space-x-1 px-3 py-1 bg-rose-600 hover:bg-rose-500 text-white font-bold text-[11px] uppercase transition shadow-sm border border-rose-400"
                           >
                             <span>Analisis Detail</span>
                             <ChevronRight className="w-3.5 h-3.5" />
@@ -236,9 +236,9 @@ export const ParameterMatrix: React.FC<ParameterMatrixProps> = ({ onSelectLegali
                         ) : (
                           <button
                             onClick={() => setSelectedParamModal(param)}
-                            className="inline-flex items-center space-x-1 px-2.5 py-1 bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] font-medium rounded border border-slate-700 transition"
+                            className="inline-flex items-center space-x-1 px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-800 text-[11px] font-bold border border-slate-300 transition"
                           >
-                            <Info className="w-3.5 h-3.5 text-slate-400" />
+                            <Info className="w-3.5 h-3.5 text-slate-600" />
                             <span>Detail</span>
                           </button>
                         )}
@@ -254,62 +254,62 @@ export const ParameterMatrix: React.FC<ParameterMatrixProps> = ({ onSelectLegali
 
       {/* Modal Detail for Parameter */}
       {selectedParamModal && (
-        <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-slate-900 border border-slate-700 rounded-2xl max-w-2xl w-full p-6 space-y-5 shadow-2xl relative animate-in fade-in zoom-in duration-200">
+        <div className="fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-white border-2 border-slate-900 max-w-2xl w-full p-6 space-y-5 shadow-2xl relative">
             <button
               onClick={() => setSelectedParamModal(null)}
-              className="absolute top-4 right-4 text-slate-400 hover:text-white p-1 rounded-lg bg-slate-800 hover:bg-slate-700 transition"
+              className="absolute top-4 right-4 text-slate-500 hover:text-slate-900 p-1 bg-slate-100 border border-slate-300"
             >
               <X className="w-5 h-5" />
             </button>
 
             <div className="flex items-center space-x-3">
-              <span className="font-mono text-xs font-bold bg-amber-500/20 text-amber-400 px-2.5 py-1 rounded border border-amber-500/30">
+              <span className="font-mono text-xs font-black bg-slate-900 text-white px-2.5 py-1">
                 {selectedParamModal.itemCode}
               </span>
-              <h3 className="text-lg font-bold text-white">{selectedParamModal.name}</h3>
+              <h3 className="text-base font-black uppercase text-slate-900">{selectedParamModal.name}</h3>
             </div>
 
-            <div className="grid grid-cols-2 gap-3 text-xs bg-slate-950/60 p-3 rounded-lg border border-slate-800">
+            <div className="grid grid-cols-2 gap-3 text-xs bg-slate-50 p-3 border border-slate-300 font-mono">
               <div>
-                <span className="text-slate-400 block">Sub-Domain Governance:</span>
-                <span className="text-slate-200 font-medium">{selectedParamModal.subDomain}</span>
+                <span className="text-slate-500 block text-[10px]">Sub-Domain Governance:</span>
+                <span className="text-slate-900 font-bold">{selectedParamModal.subDomain}</span>
               </div>
               <div>
-                <span className="text-slate-400 block">Kategori Evaluasi Audit:</span>
-                <span className={`font-bold ${
-                  selectedParamModal.status === 'WEAK' ? 'text-rose-400' : selectedParamModal.status === 'GOOD' ? 'text-emerald-400' : 'text-sky-400'
+                <span className="text-slate-500 block text-[10px]">Kategori Evaluasi Audit:</span>
+                <span className={`font-black ${
+                  selectedParamModal.status === 'WEAK' ? 'text-rose-600' : selectedParamModal.status === 'GOOD' ? 'text-emerald-700' : 'text-sky-700'
                 }`}>
                   {selectedParamModal.status}
                 </span>
               </div>
               <div>
-                <span className="text-slate-400 block">Status Temuan Audit:</span>
-                <span className="font-mono font-bold text-slate-200">{selectedParamModal.followUpStatus}</span>
+                <span className="text-slate-500 block text-[10px]">Status Temuan Audit:</span>
+                <span className="font-bold text-slate-900">{selectedParamModal.followUpStatus}</span>
               </div>
               <div>
-                <span className="text-slate-400 block">Status Audit Lalu:</span>
-                <span className="text-slate-300 font-mono">{selectedParamModal.lastAuditStatus || 'Satisfactory'}</span>
+                <span className="text-slate-500 block text-[10px]">Status Audit Lalu:</span>
+                <span className="text-slate-700">{selectedParamModal.lastAuditStatus || 'Satisfactory'}</span>
               </div>
             </div>
 
             <div className="space-y-2">
-              <h4 className="text-xs font-semibold text-slate-300 uppercase tracking-wider">Deskripsi Evaluasi</h4>
-              <p className="text-xs text-slate-300 leading-relaxed bg-slate-800/40 p-3 rounded-lg border border-slate-800">
+              <h4 className="text-xs font-black text-slate-900 uppercase tracking-widest">Deskripsi Evaluasi</h4>
+              <p className="text-xs text-slate-800 leading-relaxed bg-slate-50 p-3 border border-slate-300">
                 {selectedParamModal.description}
               </p>
             </div>
 
             {selectedParamModal.keyFindings && selectedParamModal.keyFindings.length > 0 && (
               <div className="space-y-2">
-                <h4 className="text-xs font-semibold text-amber-400 uppercase tracking-wider flex items-center space-x-1">
+                <h4 className="text-xs font-black text-amber-800 uppercase tracking-widest flex items-center space-x-1">
                   <FileText className="w-3.5 h-3.5" />
                   <span>Temuan / Catatan Auditor:</span>
                 </h4>
-                <ul className="space-y-1.5 text-xs text-slate-300">
+                <ul className="space-y-1.5 text-xs text-slate-800">
                   {selectedParamModal.keyFindings.map((finding, idx) => (
-                    <li key={idx} className="flex items-start space-x-2 bg-slate-950/40 p-2 rounded border border-slate-800">
-                      <span className="text-amber-400 font-bold">•</span>
+                    <li key={idx} className="flex items-start space-x-2 bg-amber-50 p-2 border border-amber-300">
+                      <span className="text-amber-800 font-bold">•</span>
                       <span>{finding}</span>
                     </li>
                   ))}
@@ -319,14 +319,14 @@ export const ParameterMatrix: React.FC<ParameterMatrixProps> = ({ onSelectLegali
 
             {selectedParamModal.recommendations && selectedParamModal.recommendations.length > 0 && (
               <div className="space-y-2">
-                <h4 className="text-xs font-semibold text-emerald-400 uppercase tracking-wider flex items-center space-x-1">
+                <h4 className="text-xs font-black text-emerald-800 uppercase tracking-widest flex items-center space-x-1">
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   <span>Rekomendasi / Tindak Lanjut:</span>
                 </h4>
-                <ul className="space-y-1.5 text-xs text-slate-300">
+                <ul className="space-y-1.5 text-xs text-slate-800">
                   {selectedParamModal.recommendations.map((rec, idx) => (
-                    <li key={idx} className="flex items-start space-x-2 bg-emerald-950/20 p-2 rounded border border-emerald-900/30 text-emerald-200">
-                      <span className="text-emerald-400 font-bold">&rarr;</span>
+                    <li key={idx} className="flex items-start space-x-2 bg-emerald-50 p-2 border border-emerald-300 text-emerald-900">
+                      <span className="text-emerald-700 font-bold">&rarr;</span>
                       <span>{rec}</span>
                     </li>
                   ))}
@@ -337,7 +337,7 @@ export const ParameterMatrix: React.FC<ParameterMatrixProps> = ({ onSelectLegali
             <div className="pt-2 flex justify-end">
               <button
                 onClick={() => setSelectedParamModal(null)}
-                className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold rounded-lg border border-slate-700"
+                className="px-4 py-2 bg-slate-900 text-white text-xs font-bold uppercase"
               >
                 Tutup
               </button>
